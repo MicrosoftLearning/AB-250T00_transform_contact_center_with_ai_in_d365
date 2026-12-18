@@ -66,7 +66,7 @@ Advanced queues work with unified routing to apply prioritization and assignment
 
 1. On the **Contoso Support Queue** page, select **+Add users**. Search for and add your administrator account.
 
-1. In the **Operating hours** section, select **+Set operation hours**.
+1. In the **Operation hours** section, select **+Set operation hours**.
 
 1. In the **Set operation hours** pane, select the **Name** drop-down and select **+Create new.**
 
@@ -78,7 +78,7 @@ Advanced queues work with unified routing to apply prioritization and assignment
 
 1. Create a schedule with the following settings:
    - Keep **today's date** as the date selected
-   - **Repeat**: Select Mo, Tu, We, Th, Fr (you can either do this by selecting **Every day** and deselecting Su and Sa)
+   - **Repeat**: Select Mo, Tu, We, Th, Fr (do this by selecting **Every day** and deselecting Su and Sa)
    - **Start time:** 8:00 AM
    - **End time:** 5:00 PM
    - **Time zone**: Select your local time zone
@@ -95,16 +95,21 @@ Advanced queues work with unified routing to apply prioritization and assignment
 
 Overflow handling ensures that conversations are redirected when the queue cannot handle them - for example, when wait times are too long or the queue is outside operating hours.
 
+> [!IMPORTANT]
+> The overflow configuration experience varies by environment. If **+ Add condition-action pair** isn't available under **When work items are queued**, leave the overflow settings unchanged and continue to Task 4. In Exercise 06, Task 6, you configure the rule through **Visual Designer** after you create the chat channel. Don't create or publish a **Conversation orchestration** playbook for this lab. Trial environments can display a **Trial Organizations are not supported** error when you try to publish a playbook, and saving a draft doesn't activate overflow handling.
+
 1. On the **Contoso Support Queue** page, scroll to the **Overflow handling** section, select **Edit**.
 
-1. In the **Overflow handling** pane, under **When work items are queued**, select **+ Add condition-action pair**.
+1. In the **Overflow handling** pane, under **When work items are queued**, select **+ Add condition-action pair** if it's available. If it isn't available, return to the queue without changing the settings and continue to Task 4.
 
 1. Configure the following overflow condition:
    - **Condition**: Waiting time in queue exceeds `5` minutes
    - **Action**: Transfer to a different queue
-   - **Select a queue**: Default messaging queue (1 user)
+   - **Select a queue**: Default messaging queue (the displayed user count might vary)
 
 1. Select **Save and close**.
+
+1. Confirm that the **Overflow handling** section shows the five-minute waiting-time condition and the transfer action.
 
     > [!NOTE]
     > This overflow condition ensures that customers are not left waiting indefinitely if all Contoso agents are at capacity. In a production deployment, you might route to a fallback team or trigger a callback.
@@ -199,6 +204,7 @@ Now that the queue and workstream are configured, connect them so that conversat
 This exercise is complete when:
 
 - **Contoso Chat Workstream** exists as a push-mode messaging workstream with live chat enabled
-- **Contoso Support Queue** exists as an advanced messaging queue with operating hours and overflow handling configured
+- **Contoso Support Queue** exists as an advanced messaging queue with operating hours configured
+- Overflow handling transfers conversations to **Default messaging queue** after five minutes in the queue, or you deferred this configuration to Exercise 06, Task 6 because the condition-action editor isn't available
 - The **Contoso Support Queue** assignment method is set to **Advanced round robin**
 - The workstream is linked to **Contoso Support Queue**
